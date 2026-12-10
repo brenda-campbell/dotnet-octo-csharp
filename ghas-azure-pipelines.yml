@@ -1,0 +1,23 @@
+trigger:
+  - main
+
+pool:
+  vmImage: windows-latest
+
+steps: 
+  - task: AdvancedSecurity-Codeql-Init@1
+    inputs:
+      languages: 'csharp'
+      buildtype: 'None'
+
+  - task: DotNetCoreCLI@2
+    inputs:
+      command: 'restore'
+      
+  - task: AdvancedSecurity-Dependency-Scanning@1
+
+  - task: AdvancedSecurity-Codeql-Analyze@1
+  
+  # You can also run 3rd party tools and import the findings into GHAzDO
+  - task: TrivySarif@1
+  - task: AdvancedSecurity-Publish@1
